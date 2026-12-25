@@ -1,0 +1,36 @@
+name: Actualizar Calendario Kindle
+
+on:
+  schedule:
+    # Se actualiza todos los días a las 00:05 AM hora de CDMX (06:05 UTC)
+    - cron: '5 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Pillow
+        run: pip install pillow
+
+      - name: Generar calendario.png
+        run: python generar_calendario.py
+
+      - name: Guardar imagen en el repositorio
+        run: |
+          git config --global user.name "Kindle Bot"
+          git config --global user.email "bot@github.com"
+          git add calendario.png
+          git commit -m "Actualizar calendario" || exit 0
+          git push
