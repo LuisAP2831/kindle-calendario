@@ -2,8 +2,7 @@ name: Actualizar Calendario Kindle
 
 on:
   schedule:
-    # Se actualiza todos los días a las 00:05 AM hora de CDMX (06:05 UTC)
-    - cron: '5 6 * * *'
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
